@@ -1,8 +1,8 @@
 
 import { useEffect, useState } from "react";
-import { getTeachers } from "../services/teachersService";
-import TeacherCard from "../components/TacherCard/TeacherCard";
-import type { Teacher } from "../types/teacher";
+import { getTeachers } from "../../services/teachersService";
+import TeacherCard from "../../components/TeacherCard/TeacherCard";
+import type { Teacher } from "../../types/teacher";
 
 function TeachersPage() {
   const [teachers, setTeachers] = useState<Teacher[]>([]);
@@ -58,7 +58,7 @@ function TeachersPage() {
 
   return (
     <main>
-      <h1>Our Teachers</h1>
+     
 
       {error && <p>{error}</p>}
 
