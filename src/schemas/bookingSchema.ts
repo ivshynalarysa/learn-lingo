@@ -4,7 +4,7 @@ import * as yup from "yup";
 export const bookingSchema = yup.object({
   name: yup
     .string()
-    .required("Name is required"),
+    .required("Full name is required"),
 
   email: yup
     .string()
@@ -17,9 +17,20 @@ export const bookingSchema = yup.object({
 
   reason: yup
     .string()
+    .oneOf(
+      [
+        "career",
+        "kids",
+        "living-abroad",
+        "exams",
+        "culture",
+      ],
+      "Please select a reason"
+    )
     .required("Please select a reason"),
 });
 
 export type BookingFormValues = yup.InferType<
   typeof bookingSchema
 >;
+
