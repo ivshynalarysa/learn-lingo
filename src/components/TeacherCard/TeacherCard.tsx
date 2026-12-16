@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { BookOpen, Heart, Star } from "lucide-react";
-import BookingModal from "../BookingModal/BookingModal";
+import BookingModal from "../Modal/BookingForm/BookingForm";
 import type { Teacher } from "../../types/teacher";
 import toast from "react-hot-toast";
 import { useFavorites } from "../../hooks/useFavorites";

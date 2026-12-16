@@ -5,11 +5,11 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { X } from "lucide-react";
 import toast from "react-hot-toast";
 
-import type { Teacher } from "../../types/teacher";
+import type { Teacher } from "../../../types/teacher";
 import {
   bookingSchema,
   type BookingFormValues,
-} from "../../schemas/bookingSchema";
+} from "../../../schemas/bookingSchema";
 
 import styles from "./BookingModal.module.css";
 

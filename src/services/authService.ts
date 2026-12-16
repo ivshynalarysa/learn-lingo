@@ -4,6 +4,7 @@ import {
   signInWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
+  updateProfile,
   type User,
 } from "firebase/auth";
 
@@ -11,6 +12,7 @@ import { auth } from "./firebase";
 
 // Реєстрація користувача
 export async function registerUser(
+  name: string,
   email: string,
   password: string
 ) {
@@ -19,6 +21,10 @@ export async function registerUser(
     email,
     password
   );
+
+  await updateProfile(userCredential.user, {
+    displayName: name,
+  });
 
   return userCredential.user;
 }
