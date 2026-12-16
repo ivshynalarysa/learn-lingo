@@ -1,0 +1,177 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: rgba(18, 20, 23, 0.3);
+}
+
+.modal {
+    position: relative;
+    width: 100%;
+    top: 42px;
+    max-width: 599px;
+    max-height: calc(100vh - 40px);
+    padding: 64px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border-radius: 30px;
+}
+
+.closeButton {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    color: #121417;
+    background: none;
+    border: none;
+  
+}
+
+.title {
+    letter-spacing: -0.02em;
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 500;
+}
+
+.description {
+    margin: 20px 0;
+    color: rgba(18, 20, 23, 0.8);
+    line-height: 138%;
+}
+
+.teacher {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+.teacherAvatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.teacherLabel {
+    color: #8a8a89;
+    font-size: 12px;
+    width: 81px;
+    font-weight: 500;
+    line-height: 133%;
+    
+    
+}
+
+.teacherName {
+    margin: 4px 0 0;
+    line-height: 150%;
+    font-weight: 500;
+    color: #121417;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.question {
+    margin-bottom: 20px;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 500;
+    color: #121417;
+}
+
+.radioLabel {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    
+}
+
+.radioLabel input {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: #f4c550;
+    cursor: pointer;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.inputLabel {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.inputLabel input {
+    width: 100%;
+    height: 54px;
+    padding: 16px;
+    color: #121417;
+    font-size: 16px;
+    border: 1px solid rgba(18, 20, 23, 0.1);
+    border-radius: 12px;
+    outline: none;
+}
+
+.inputLabel input:focus {
+    border-color: #f4c550;
+}
+
+.inputLabel input::placeholder {
+    color: #121417;
+}
+
+.error {
+    margin: 0;
+    color: #d32f2f;
+    font-size: 12px;
+}
+
+.submitButton {
+    width: 100%;
+    min-height: 52px;
+    color: #121417;
+    font-size: 16px;
+    font-weight: 600;
+    background-color: #f4c550;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+}
+
+.submitButton:hover {
+    background-color: #f0bf38;
+}
+

@@ -1,7 +1,11 @@
 
 import { useState } from "react";
 import { BookOpen, Heart, Star } from "lucide-react";
+import BookingModal from "../BookingModal/BookingModal";
 import type { Teacher } from "../../types/teacher";
+import toast from "react-hot-toast";
+import { useFavorites } from "../../hooks/useFavorites";
+import { useAuth } from "../../hooks/useAuth";
 import styles from "./TeacherCard.module.css";
 
 interface TeacherCardProps {
@@ -10,12 +14,35 @@ interface TeacherCardProps {
 
 function TeacherCard({ teacher }: TeacherCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-
-  function toggleExpanded() {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const { isLoggedIn } = useAuth();
+ 
+function toggleExpanded() {
     setIsExpanded(function (prevState) {
       return !prevState;
     });
   }
+
+async function handleFavoriteClick() {
+  if (!isLoggedIn) {
+    toast.error("Please log in to add teachers to your favorites.");
+    return;
+  }
+
+  const wasFavorite = isFavorite(teacher.id);
+  const success = await toggleFavorite(teacher.id);
+
+  if (success) {
+    if (wasFavorite) {
+      toast.success("Teacher removed from favorites.");
+    } else {
+      toast.success("Teacher added to favorites.");
+    }
+  } else {
+    toast.error("Something went wrong. Please try again.");
+  }
+}
 
   return (
     <li className={styles.card}>
@@ -63,10 +90,18 @@ function TeacherCard({ teacher }: TeacherCardProps) {
           <button
             className={styles.favoriteButton}
             type="button"
-            disabled
-            aria-label="Add to favorites (coming soon)"
+            onClick={handleFavoriteClick}
+            aria-label={
+              isFavorite(teacher.id)
+                ? "Remove from favorites"
+                : "Add to favorites"
+            }
+            aria-pressed={isFavorite(teacher.id)}
           >
-            <Heart size={24} />
+            <Heart
+              size={24}
+              fill={isFavorite(teacher.id)
+                ? "currentColor" : "none" } />
           </button>
         </div>
 
@@ -146,15 +181,28 @@ function TeacherCard({ teacher }: TeacherCardProps) {
           <button
             className={styles.bookButton}
             type="button"
-            disabled
+            onClick={function () {
+              setIsBookingOpen(true);
+            }}
           >
             Book trial lesson
           </button>
         )}
       </div>
+
+      {isBookingOpen && (
+  <BookingModal
+    teacher={teacher}
+    onClose={function () {
+      setIsBookingOpen(false);
+    }}
+  />
+)}
     </li>
   );
 }
+
+
 
 export default TeacherCard;
 
