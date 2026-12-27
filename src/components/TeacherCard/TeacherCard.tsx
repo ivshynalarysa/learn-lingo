@@ -1,11 +1,15 @@
 
 import { useState } from "react";
 import { BookOpen, Heart, Star } from "lucide-react";
-import BookingModal from "../Modal/BookingForm/BookingForm";
+
+import BookingForm from "../Modal/BookingForm/BookingForm";
+import Modal from "../Modal/Modal";
+
 import type { Teacher } from "../../types/teacher";
 import toast from "react-hot-toast";
 import { useFavorites } from "../../hooks/useFavorites";
 import { useAuth } from "../../hooks/useAuth";
+
 import styles from "./TeacherCard.module.css";
 
 interface TeacherCardProps {
@@ -191,12 +195,19 @@ async function handleFavoriteClick() {
       </div>
 
       {isBookingOpen && (
-  <BookingModal
-    teacher={teacher}
+ <Modal
+    type="booking"
     onClose={function () {
       setIsBookingOpen(false);
     }}
-  />
+  >
+    <BookingForm
+      teacher={teacher}
+      onClose={function () {
+        setIsBookingOpen(false);
+      }}
+    />
+  </Modal>
 )}
     </li>
   );

@@ -1,8 +1,8 @@
 
-import { useEffect } from "react";
+
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { X } from "lucide-react";
 import toast from "react-hot-toast";
 
 import type { Teacher } from "../../../types/teacher";
@@ -11,9 +11,9 @@ import {
   type BookingFormValues,
 } from "../../../schemas/bookingSchema";
 
-import styles from "./BookingModal.module.css";
+import styles from "./BookingForm.module.css";
 
-interface BookingModalProps {
+interface BookingFormProps {
   teacher: Teacher;
   onClose: () => void;
 }
@@ -26,7 +26,9 @@ const reasons = [
   { value: "culture", label: "Culture, travel or hobby" },
 ];
 
-function BookingModal({ teacher, onClose }: BookingModalProps) {
+function BookingForm({ teacher, onClose }: BookingFormProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const {
     register,
     handleSubmit,
@@ -38,165 +40,115 @@ function BookingModal({ teacher, onClose }: BookingModalProps) {
     },
   });
 
-  useEffect(function () {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    }
+  async function onSubmit(data: BookingFormValues) {
+    try {
+      setIsSubmitting(true);
 
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
+      console.log("Booking data:", data);
+      console.log("Selected teacher:", teacher);
 
-    return function () {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
-
-  function onSubmit(data: BookingFormValues) {
-    console.log("Booking data:", data);
-    console.log("Selected teacher:", teacher);
-
-    toast.success("Your booking request has been submitted!");
-    onClose();
-  }
-
-  function handleBackdropClick(
-    event: React.MouseEvent<HTMLDivElement>
-  ) {
-    if (event.target === event.currentTarget) {
+      toast.success("Your booking request has been submitted!");
       onClose();
+    } catch (error) {
+      console.error("Booking error:", error);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
   return (
-    <div
-      className={styles.backdrop}
-      onMouseDown={handleBackdropClick}
-    >
-      <div
-        className={styles.modal}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="booking-title"
+    <>
+      <h2 id="booking-title" className={styles.title}>
+        Book trial lesson
+      </h2>
+
+      <p className={styles.description}>
+        Our experienced tutor will assess your current language level,
+        discuss your learning goals, and tailor the lesson to your
+        specific needs.
+      </p>
+
+      <div className={styles.teacher}>
+        <img
+          src={teacher.avatar_url}
+          alt={`${teacher.name} ${teacher.surname}`}
+          className={styles.teacherAvatar}
+        />
+
+        <div>
+          <span className={styles.teacherLabel}>Your teacher</span>
+          <p className={styles.teacherName}>
+            {teacher.name} {teacher.surname}
+          </p>
+        </div>
+      </div>
+
+      <form
+        className={styles.form}
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
       >
-        <button
-          className={styles.closeButton}
-          type="button"
-          onClick={onClose}
-          aria-label="Close modal"
-        >
-          <X size={24} />
-        </button>
+        <fieldset className={styles.fieldset}>
+          <legend className={styles.question}>
+            What is your main reason for learning {teacher.languages[0]}?
+          </legend>
 
-        <h2 id="booking-title" className={styles.title}>
-          Book trial lesson
-        </h2>
+          {reasons.map(function (reason) {
+            return (
+              <label className={styles.radioLabel} key={reason.value}>
+                <input
+                  type="radio"
+                  value={reason.value}
+                  {...register("reason")}
+                />
+                <span>{reason.label}</span>
+              </label>
+            );
+          })}
 
-        <p className={styles.description}>
-          Our experienced tutor will assess your current language
-          level, discuss your learning goals, and tailor the lesson
-          to your specific needs.
-        </p>
+          {errors.reason && (
+            <p className={styles.error}>{errors.reason.message}</p>
+          )}
+        </fieldset>
 
-        <div className={styles.teacher}>
-          <img
-            src={teacher.avatar_url}
-            alt={`${teacher.name} ${teacher.surname}`}
-            className={styles.teacherAvatar}
-          />
+        <div className={styles.fields}>
+          <label className={styles.inputLabel}>
+            <input type="text" placeholder="Full Name" {...register("name")} />
+            {errors.name && (
+              <span className={styles.error}>{errors.name.message}</span>
+            )}
+          </label>
 
-          <div>
-            <span className={styles.teacherLabel}>Your teacher</span>
-            <p className={styles.teacherName}>
-              {teacher.name} {teacher.surname}
-            </p>
-          </div>
+          <label className={styles.inputLabel}>
+            <input type="email" placeholder="Email" {...register("email")} />
+            {errors.email && (
+              <span className={styles.error}>{errors.email.message}</span>
+            )}
+          </label>
+
+          <label className={styles.inputLabel}>
+            <input
+              type="tel"
+              placeholder="Phone number"
+              {...register("phone")}
+            />
+            {errors.phone && (
+              <span className={styles.error}>{errors.phone.message}</span>
+            )}
+          </label>
         </div>
 
-        <form
-          className={styles.form}
-          onSubmit={handleSubmit(onSubmit)}
-          noValidate
+        <button
+          className={styles.submitButton}
+          type="submit"
+          disabled={isSubmitting}
         >
-          <fieldset className={styles.fieldset}>
-            <legend className={styles.question}>
-                          What is your main reason for learning {" "}
-                          {teacher.languages[0] }?
-            </legend>
-
-            {reasons.map(function (reason) {
-              return (
-                <label
-                  className={styles.radioLabel}
-                  key={reason.value}
-                >
-                  <input
-                    type="radio"
-                    value={reason.value}
-                    {...register("reason")}
-                  />
-                  <span>{reason.label}</span>
-                </label>
-              );
-            })}
-
-            {errors.reason && (
-              <p className={styles.error}>
-                {errors.reason.message}
-              </p>
-            )}
-          </fieldset>
-
-          <div className={styles.fields}>
-            <label className={styles.inputLabel}>
-              <input
-                type="text"
-                placeholder="Full Name"
-                {...register("name")}
-              />
-              {errors.name && (
-                <span className={styles.error}>
-                  {errors.name.message}
-                </span>
-              )}
-            </label>
-
-            <label className={styles.inputLabel}>
-              <input
-                type="email"
-                placeholder="Email"
-                {...register("email")}
-              />
-              {errors.email && (
-                <span className={styles.error}>
-                  {errors.email.message}
-                </span>
-              )}
-            </label>
-
-            <label className={styles.inputLabel}>
-              <input
-                type="tel"
-                placeholder="Phone number"
-                {...register("phone")}
-              />
-              {errors.phone && (
-                <span className={styles.error}>
-                  {errors.phone.message}
-                </span>
-              )}
-            </label>
-          </div>
-
-          <button className={styles.submitButton} type="submit">
-            Book
-          </button>
-        </form>
-      </div>
-    </div>
+          {isSubmitting ? "Submitting..." : "Book"}
+        </button>
+      </form>
+    </>
   );
 }
 
-export default BookingModal;
+export default BookingForm;

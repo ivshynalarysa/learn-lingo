@@ -1,11 +1,17 @@
-.backdrop {
+.overlay {
     position: fixed;
     inset: 0;
     z-index: 1000;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    
+    width: 100%;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    
 
     padding: 20px;
     background-color: rgba(18, 20, 23, 0.6);
@@ -13,36 +19,31 @@
 
 .modal {
     position: relative;
-    width: 100%;
-    max-width: 566px;
-    max-height: 90vh;
-    overflow-y: auto;
-
+    max-width: 599px;
     padding: 64px;
     background-color: #ffffff;
     border-radius: 30px;
+    margin: 0 auto;
 }
 
 .closeButton {
     position: absolute;
-    top: 24px;
-    right: 24px;
+    top: 20px;
+    right: 20px;
     z-index: 10;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 40px;
-    height: 40px;
-    padding: 0;
+    width: 32px;
+    height: 32px;
+    padding: 0;        
 
     color: #121417;
     background: none;
     border: none;
     border-radius: 50%;
-    cursor: pointer;
-
     transition: background-color 250ms ease;
 }
 

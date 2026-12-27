@@ -39,7 +39,7 @@ function Modal({ type, onClose, children }: ModalProps) {
 
   return (
     <div
-      className={styles.backdrop}
+      className={styles.overlay}
       onMouseDown={handleBackdropClick}
     >
       <div
