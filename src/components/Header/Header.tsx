@@ -1,16 +1,30 @@
 
 import { useState } from "react";
-import { LogIn } from "lucide-react";
+import { LogIn, LogOut } from "lucide-react";
+import toast from "react-hot-toast";
 
 import Modal, { type ModalType } from "../Modal/Modal";
 import RegistrationForm from "../Modal/RegistrationForm/RegistrationForm";
 import LoginForm from "../Modal/LoginForm/LoginForm";
 
 import styles from "./Header.module.css";
+import { useAuth } from "../../hooks/useAuth";
+import { logoutUser } from "../../services/authService";
 
 function Header() {
   const [modalType, setModalType] = useState<ModalType | null>(null);
-
+    const { user, isLoggedIn } = useAuth();
+    
+    async function handleLogout() {
+        try {
+            await logoutUser();
+            toast.success("You have logged out successfully.");
+        } catch (error) {
+            console.error("Logout error:", error);
+            toast.error("Failed to log out. Please try again.");
+        }
+     }
+    
   function closeModal() {
     setModalType(null);
   }
@@ -43,23 +57,42 @@ function Header() {
           </nav>
 
           <div className={styles.authButtons}>
-            <button
-              className={styles.loginButton}
-              type="button"
-              onClick={openLogin}
-            >
-              <LogIn size={16} />
-              <span>Log In</span>
-            </button>
+  {isLoggedIn ? (
+    <>
+      <span className={styles.userName}>
+        {user?.displayName || user?.email}
+      </span>
 
-            <button
-              className={styles.registerButton}
-              type="button"
-              onClick={openRegistration}
-            >
-              Registration
-            </button>
-          </div>
+      <button
+        className={styles.loginButton}
+        type="button"
+        onClick={handleLogout}
+      >
+        <LogOut size={16} />
+        <span>Log Out</span>
+      </button>
+    </>
+  ) : (
+    <>
+      <button
+        className={styles.loginButton}
+        type="button"
+        onClick={openLogin}
+      >
+        <LogIn size={16} />
+        <span>Log In</span>
+      </button>
+
+      <button
+        className={styles.registerButton}
+        type="button"
+        onClick={openRegistration}
+      >
+        Registration
+      </button>
+    </>
+  )}
+</div>
         </div>
       </header>
 

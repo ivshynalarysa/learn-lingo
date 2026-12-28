@@ -14,9 +14,13 @@ import styles from "./TeacherCard.module.css";
 
 interface TeacherCardProps {
   teacher: Teacher;
+  onFavoriteChange?: (teacherId: string) => void;
 }
 
-function TeacherCard({ teacher }: TeacherCardProps) {
+function TeacherCard({
+  teacher,
+  onFavoriteChange,
+}: TeacherCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -40,8 +44,10 @@ async function handleFavoriteClick() {
   if (success) {
     if (wasFavorite) {
       toast.success("Teacher removed from favorites.");
+      onFavoriteChange?.(teacher.id);
     } else {
       toast.success("Teacher added to favorites.");
+      onFavoriteChange?.(teacher.id);
     }
   } else {
     toast.error("Something went wrong. Please try again.");
