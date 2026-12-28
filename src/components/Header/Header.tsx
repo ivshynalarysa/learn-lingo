@@ -1,20 +1,47 @@
 
-import { useState } from "react";
-import { LogIn, LogOut } from "lucide-react";
+import { useEffect, useState } from "react";
+import { onValue, ref } from "firebase/database";
+import { database } from "../../services/firebase";
+
+import { NavLink } from "react-router-dom";
+import { LogIn, LogOut, Heart } from "lucide-react";
 import toast from "react-hot-toast";
 
 import Modal, { type ModalType } from "../Modal/Modal";
 import RegistrationForm from "../Modal/RegistrationForm/RegistrationForm";
 import LoginForm from "../Modal/LoginForm/LoginForm";
 
-import styles from "./Header.module.css";
+
 import { useAuth } from "../../hooks/useAuth";
 import { logoutUser } from "../../services/authService";
+
+import styles from "./Header.module.css";
 
 function Header() {
   const [modalType, setModalType] = useState<ModalType | null>(null);
     const { user, isLoggedIn } = useAuth();
-    
+    const [hasFavorites, setHasFavorites] = useState(false);
+
+
+useEffect(function () {
+  if (!user) {
+    return;
+  }
+
+  const favoritesRef = ref(
+    database,
+    `users/${user.uid}/favorites`
+  );
+
+  const unsubscribe = onValue(favoritesRef, function (snapshot) {
+    setHasFavorites(snapshot.exists());
+  });
+
+  return unsubscribe;
+}, [user]);
+
+
+
     async function handleLogout() {
         try {
             await logoutUser();
@@ -41,24 +68,37 @@ function Header() {
     <>
       <header className={styles.header}>
         <div className={styles.container}>
-          <a className={styles.logo} href="/">
+          <NavLink className={styles.logo} to="/">
             <span className={styles.logoIcon}>🇺🇦</span>
             <span>LearnLingo</span>
-          </a>
+          </NavLink>
 
           <nav className={styles.navigation}>
-            <a href="/" className={styles.navLink}>
+            <NavLink className={styles.navLink} to="/">
               Home
-            </a>
+            </NavLink>
 
-            <a href="/teachers" className={styles.navLink}>
+            <NavLink className={styles.navLink} to="/teachers">
               Teachers
-            </a>
+            </NavLink>
           </nav>
 
           <div className={styles.authButtons}>
   {isLoggedIn ? (
     <>
+      <NavLink
+          to="/favorites"
+          className={styles.favoritesButton}
+      >
+        <Heart
+            size={18}
+            color={hasFavorites ? "#f4c550" : "#121417"}
+            fill={hasFavorites ? "#f4c550" : "none"}
+        />
+        
+        </NavLink>
+
+
       <span className={styles.userName}>
         {user?.displayName || user?.email}
       </span>
@@ -68,7 +108,9 @@ function Header() {
         type="button"
         onClick={handleLogout}
       >
-        <LogOut size={16} />
+        <LogOut size={16}
+         color="#f4c550"
+         />
         <span>Log Out</span>
       </button>
     </>
@@ -79,7 +121,9 @@ function Header() {
         type="button"
         onClick={openLogin}
       >
-        <LogIn size={16} />
+        <LogIn size={16}
+         color="#f4c550"
+         />
         <span>Log In</span>
       </button>
 

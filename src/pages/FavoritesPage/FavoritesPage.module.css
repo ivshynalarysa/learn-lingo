@@ -28,18 +28,3 @@
     line-height: 1.5;
 }
 
-@media screen and (max-width: 768px) {
-    .container {
-        padding: 32px 24px 60px;
-    }
-
-    .title {
-        font-size: 28px;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .container {
-        padding: 24px 16px 40px;
-    }
-}

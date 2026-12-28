@@ -98,49 +98,6 @@
     font-weight: 500;
 }
 
-@media screen and (max-width: 768px) {
-    .container {
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 0 24px;
-    }
 
-    .navigation {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-    }
 
-    .authButtons {
-        gap: 8px;
-    }
 
-    .loginButton {
-        padding: 8px;
-        font-size: 14px;
-    }
-
-    .registerButton {
-        min-height: 40px;
-        padding: 8px 14px;
-        font-size: 14px;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    .container {
-        padding: 0 16px;
-    }
-
-    .logo {
-        font-size: 17px;
-    }
-
-    .userName {
-        display: none;
-    }
-
-    .navigation {
-        gap: 24px;
-    }
-}

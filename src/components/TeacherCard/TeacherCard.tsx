@@ -110,8 +110,9 @@ async function handleFavoriteClick() {
           >
             <Heart
               size={24}
+              color={isFavorite(teacher.id) ? "#f4c550" : "#121417"}
               fill={isFavorite(teacher.id)
-                ? "currentColor" : "none" } />
+                ? "#f4c550" : "none"} />
           </button>
         </div>
 

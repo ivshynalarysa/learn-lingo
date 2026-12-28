@@ -212,40 +212,5 @@
     cursor: default;
 }
 
-@media (max-width: 900px) {
-    .card {
-        gap: 16px;
-        padding: 20px;
-    }
 
-    .topSection {
-        flex-wrap: wrap;
-    }
 
-    .stats {
-        order: 3;
-        width: 100%;
-    }
-}
-
-@media (max-width: 600px) {
-    .card {
-        flex-direction: column;
-    }
-
-    .avatarWrapper {
-        width: 80px;
-        height: 80px;
-    }
-
-    .stats {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .stat+.stat {
-        padding-left: 0;
-        border-left: none;
-    }
-}
