@@ -15,6 +15,8 @@ import LoginForm from "../Modal/LoginForm/LoginForm";
 import { useAuth } from "../../hooks/useAuth";
 import { logoutUser } from "../../services/authService";
 
+import logo from "../../assets/ukraine.svg";
+
 import styles from "./Header.module.css";
 
 function Header() {
@@ -69,7 +71,9 @@ useEffect(function () {
       <header className={styles.header}>
         <div className={styles.container}>
           <NavLink className={styles.logo} to="/">
-            <span className={styles.logoIcon}>🇺🇦</span>
+                      <span className={styles.logoIcon}>
+                          <img src={logo} alt="LearnLingo Logo" />
+                          </span>
             <span>LearnLingo</span>
           </NavLink>
 
