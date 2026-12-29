@@ -38,7 +38,7 @@ function FavoritesPage() {
   if (!user) {
     return (
       <main className={styles.container}>
-        <h1 className={styles.title}>Favorites</h1>
+        
         <p>Please log in to see your favorite teachers.</p>
       </main>
     );
@@ -58,7 +58,7 @@ function FavoritesPage() {
 
   return (
     <main className={styles.container}>
-      <h1 className={styles.title}>Favorites</h1>
+      
 
       {favoriteTeachers.length === 0 ? (
         <p className={styles.emptyMessage}>

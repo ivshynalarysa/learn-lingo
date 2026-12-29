@@ -2,11 +2,12 @@
     display: flex;
     align-items: flex-start;
     gap: 24px;
-    width: 100%;
+    width: 1184px;
     padding: 24px;
     background-color: #ffffff;
     border-radius: 24px;
     list-style: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .avatarWrapper {
@@ -177,10 +178,12 @@
     font-weight: 500;
     text-decoration: underline;
     background: none;
-    border: none;
-    cursor: pointer;
-}
+    
 
+}
+.readMoreButton:hover {
+    color: #f4c550;
+}
 .levels {
     display: flex;
     flex-wrap: wrap;
@@ -210,6 +213,12 @@
     border: none;
     border-radius: 12px;
     cursor: default;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.bookButton:hover {
+    background: #fbe9ba;
+
 }
 
 

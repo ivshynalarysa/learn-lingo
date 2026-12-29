@@ -2,7 +2,7 @@
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import HomePage from "../pages/HomePage/HomePage";
-import TeachersPage from "../pages/TeachersPage/TeacherPage";
+import TeachersPage from "../pages/TeachersPage/TeachersPage";
 import FavoritesPage from "../pages/FavoritesPage/FavoritesPage";
 
 import { useAuth } from "../hooks/useAuth";
