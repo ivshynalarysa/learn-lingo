@@ -98,39 +98,27 @@ function Filters({
 
         {openDropdown === "language" && (
           <ul className={styles.optionsList}>
-            <li>
-              <button
-                type="button"
-                className={!selectedLanguage ? styles.selectedOption : ""}
-                onClick={function () {
-                  handleLanguageSelect("");
-                }}
-              >
-                
-              </button>
-            </li>
-
-            {languages.map(function (language) {
-              return (
-                <li className={styles.optionsItem}
-                  key={language}>
-                  <button
-                    type="button"
-                    className={
-                      selectedLanguage === language
-                        ? styles.selectedOption
-                        : ""
-                    }
-                    onClick={function () {
-                      handleLanguageSelect(language);
-                    }}
-                  >
-                    {language}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+  {languages.map(function (language, index) {
+    return (
+      <li className={styles.optionsItem} key={language}>
+        <button
+          type="button"
+          className={
+            selectedLanguage === language ||
+            (!selectedLanguage && index === 0)
+              ? styles.selectedOption
+              : ""
+          }
+          onClick={function () {
+            handleLanguageSelect(language);
+          }}
+        >
+          {language}
+        </button>
+      </li>
+    );
+  })}
+</ul>
         )}
       </div>
 
@@ -151,41 +139,28 @@ function Filters({
         </button>
 
         {openDropdown === "level" && (
-          <ul className={styles.optionsList}>
-            <li 
-            >
-              <button
-                type="button"
-                className={!selectedLevel ? styles.selectedOption : ""}
-                onClick={function () {
-                  handleLevelSelect("");
-                }}
-              >
-                
-              </button>
-            </li>
-
-            {levels.map(function (level) {
-              return (
-                <li className={styles.optionsItem}
-                  key={level}>
-                  <button
-                    type="button"
-                    className={
-                      selectedLevel === level
-                        ? styles.selectedOption
-                        : ""
-                    }
-                    onClick={function () {
-                      handleLevelSelect(level);
-                    }}
-                  >
-                    {level}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+         <ul className={styles.optionsList}>
+  {levels.map(function (level, index) {
+    return (
+      <li className={styles.optionsItem} key={level}>
+        <button
+          type="button"
+          className={
+            selectedLevel === level ||
+            (!selectedLevel && index === 0)
+              ? styles.selectedOption
+              : ""
+          }
+          onClick={function () {
+            handleLevelSelect(level);
+          }}
+        >
+          {level}
+        </button>
+      </li>
+    );
+  })}
+</ul>
         )}
       </div>
 
@@ -206,38 +181,28 @@ function Filters({
         </button>
 
         {openDropdown === "price" && (
-          <ul className={styles.optionsList}>
-            <li>
-              <button
-                type="button"
-                className={maxPrice === null ? styles.selectedOption : ""}
-                onClick={function () {
-                  handlePriceSelect(null);
-                }}
-              >
-                
-              </button>
-            </li>
-
-            {prices.map(function (price) {
-              return (
-                <li className={styles.optionsItem}
-                  key={price}>
-                  <button
-                    type="button"
-                    className={
-                      maxPrice === price ? styles.selectedOption : ""
-                    }
-                    onClick={function () {
-                      handlePriceSelect(price);
-                    }}
-                  >
-                    {price} $
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+       <ul className={styles.optionsList}>
+  {prices.map(function (price, index) {
+    return (
+      <li className={styles.optionsItem} key={price}>
+        <button
+          type="button"
+          className={
+            maxPrice === price ||
+            (maxPrice === null && index === 0)
+              ? styles.selectedOption
+              : ""
+          }
+          onClick={function () {
+            handlePriceSelect(price);
+          }}
+        >
+          {price} $
+        </button>
+      </li>
+    );
+  })}
+</ul>
         )}
       </div>
     </section>

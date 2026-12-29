@@ -8,9 +8,9 @@
     bottom: 0;
     
     width: 100%;
-
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    height: 100%;
+  
+    overflow: hidden;
     
 
     padding: 20px;
@@ -19,11 +19,18 @@
 
 .modal {
     position: relative;
+    width: 100%;
     max-width: 599px;
+    height: auto;
     padding: 64px;
     background-color: #ffffff;
     border-radius: 30px;
     margin: 0 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior-y: contain;
+    
 }
 
 .closeButton {
