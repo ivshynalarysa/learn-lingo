@@ -1,7 +1,7 @@
 :root {
   color-scheme: yellow;
 
-  --font-family: var(--font-roboto,"Roboto", sans-serif);
+font-family: "Roboto", sans-serif;
   --font-main: var(--font-family);
 
   --color-text-main: #121417;

@@ -1,0 +1,205 @@
+# Learn Lingo
+
+**Learn Lingo** is a web application that helps users find professional language tutors and choose the right teacher according to their language preferences, learning level, and budget.
+
+The application provides an intuitive interface for browsing teachers, filtering search results, saving favorite tutors, and booking trial lessons.
+
+## Demo
+
+- **Live Demo:** (https://learn-lingo-five-sand.vercel.app/)
+- **Figma Design:** [Learn Lingo – Figma]https://www.figma.com/design/VNdzEAHXqKZRtd5FhACHw1/Learn-Lingo
+
+### Home Page
+
+- Introduction to the Learn Lingo platform.
+- Overview of the platform's benefits and statistics.
+- Call-to-action button that navigates to the Teachers page.
+
+### Teachers Page
+
+- Display of available language tutors.
+- Teacher information, including name, languages, experience, rating, reviews, and hourly price.
+- Filtering by:
+  - Language.
+  - Student proficiency level.
+  - Price per hour.
+- Multiple filters can be applied simultaneously.
+- Load More functionality to display additional teachers.
+- Expandable teacher cards with additional information and reviews.
+
+### Authentication
+
+- User registration with email, name, and password.
+- User login and logout.
+- Firebase Authentication integration.
+- Automatic authentication state tracking.
+- User information displayed in the Header.
+
+### Favorites
+
+- Authenticated users can add and remove teachers from their favorites.
+- Favorite teachers are stored in Firebase Realtime Database.
+- Favorites remain available after refreshing the page.
+- The Favorites page is accessible only to authenticated users.
+- Guest users are prompted to log in when attempting to add a teacher to favorites.
+
+### Trial Lesson Booking
+
+- Booking modal with a form for requesting a trial lesson.
+- Form validation using React Hook Form and Yup.
+
+_Note: The booking form currently provides a frontend interface. Booking submissions are not stored in a backend database._
+
+## Technologies
+
+The project was developed using:
+
+- **React** – building the user interface.
+- **TypeScript** – static typing.
+- **Vite** – development environment and build tool.
+- **React Router DOM** – client-side routing.
+- **Firebase Authentication** – user authentication.
+- **Firebase Realtime Database** – storing teachers and user favorites.
+- **TanStack React Query** – asynchronous data management.
+- **React Hook Form** – form handling.
+- **Yup** – form validation.
+- **React Hot Toast** – notifications.
+- **Lucide React** – icons.
+- **CSS Modules** – component-level styling.
+- **Google Fonts (Roboto)** – typography.
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- [Node.js](https://nodejs.org/)
+- npm
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone <your-repository-url>
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd learn-lingo
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Create a `.env` file in the root directory.
+
+5. Add your Firebase configuration:
+
+   ```env
+   VITE_FIREBASE_API_KEY=your_api_key
+   VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+   VITE_FIREBASE_DATABASE_URL=your_database_url
+   VITE_FIREBASE_PROJECT_ID=your_project_id
+   VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+   VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+   VITE_FIREBASE_APP_ID=your_app_id
+   ```
+
+6. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+7. Open the local URL provided by Vite in your browser.
+
+## Firebase Configuration
+
+The application uses Firebase for authentication and data storage.
+
+To configure Firebase:
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Email/Password** authentication.
+3. Create a **Realtime Database**.
+4. Add your Firebase configuration values to the `.env` file.
+5. Import teacher data into the `teachers` node of the database.
+6. Configure database security rules to allow public reading of teacher data and authenticated users to manage their own favorites.
+
+## Project Structure
+
+```text
+learn-lingo/
+├── public/
+│   └── favicon/
+├── src/
+|   |__ assets/
+│   ├── components/
+│   │   ├── Filters/
+│   │   ├── Header/
+│   │   ├── Modal/
+│   │   │   ├── BookingForm/
+│   │   │   ├── LoginForm/
+│   │   │   └── RegistrationForm/
+│   │   └── TeacherCard/
+│   ├── context/
+│   │   ├── AuthContext.ts
+│   │   └── AuthContext.tsx
+│   ├── hooks/
+│   │   ├── useAuth.ts
+│   │   └── useFavorites.ts
+│   ├── pages/
+│   │   ├── HomePage/
+│   │   ├── TeachersPage/
+│   │   └── FavoritesPage/
+│   ├── routes/
+│   │   └── AppRoutes.tsx
+│   ├── schemas/
+│   │   └── authSchema.ts
+│   ├── services/
+│   │   ├── firebase.ts
+│   │   ├── authService.ts
+│   │   ├── teachersService.ts
+│   │   └── favoritesService.ts
+│   ├── types/
+│   │   └── teacher.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── .env
+├── .gitignore
+├── index.html
+├── package.json
+└── README.md
+```
+
+## Available Scripts
+
+| Command           | Description                           |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Starts the development server         |
+| `npm run build`   | Builds the application for production |
+| `npm run preview` | Previews the production build         |
+| `npm run lint`    | Runs ESLint                           |
+
+## Deployment
+
+The application can be deployed using platforms such as:
+
+- [Vercel](https://vercel.com/)
+- [Netlify](https://www.netlify.com/)
+
+For deployment, configure all required Firebase environment variables in your hosting platform's project settings.
+
+## Author
+
+**Learn Lingo** -Language Learning Platform
+
+Developed as a front-end educational project.

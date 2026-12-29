@@ -50,6 +50,16 @@ function RegistrationForm({
     } catch (error) {
       console.error("Registration error:", error);
 
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        error.code === "auth/email-already-in-use"
+      ) {
+        toast.error("This email is already registered. Please log in.");
+        return;
+      }
+
       toast.error("Registration failed. Please try again.");
     } finally {
       setIsSubmitting(false);
