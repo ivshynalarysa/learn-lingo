@@ -1,16 +1,13 @@
 :root {
   color-scheme: yellow;
 
-font-family: "Roboto", sans-serif;
+  font-family: "Roboto", sans-serif;
   --font-main: var(--font-family);
 
   --color-text-main: #121417;
   --color-text-second: #8a8a89;
   --bg: #fff;
-
-    
 }
-
 
 *,
 *::before,
@@ -26,7 +23,7 @@ html {
 body {
   width: 100%;
   min-height: 100vh;
-  
+
   font-family: var(--font-main);
   font-size: 16px;
   font-weight: 400;
@@ -78,10 +75,3 @@ img {
   min-width: 100%;
   height: auto;
 }
-
-
-
-
-
-
-

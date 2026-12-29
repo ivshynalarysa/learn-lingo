@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import { useAuth } from "./useAuth";
@@ -14,39 +13,42 @@ export function useFavorites() {
   const [favorites, setFavorites] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  useEffect(function () {
-    let isActive = true;
+  useEffect(
+    function () {
+      let isActive = true;
 
-    async function fetchFavorites() {
-      if (!user) {
-        setFavorites([]);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        setIsLoading(true);
-
-        const favoriteIds = await getFavorites(user.uid);
-
-        if (isActive) {
-          setFavorites(favoriteIds);
-        }
-      } catch (error) {
-        console.error("Error fetching favorites:", error);
-      } finally {
-        if (isActive) {
+      async function fetchFavorites() {
+        if (!user) {
+          setFavorites([]);
           setIsLoading(false);
+          return;
+        }
+
+        try {
+          setIsLoading(true);
+
+          const favoriteIds = await getFavorites(user.uid);
+
+          if (isActive) {
+            setFavorites(favoriteIds);
+          }
+        } catch (error) {
+          console.error("Error fetching favorites:", error);
+        } finally {
+          if (isActive) {
+            setIsLoading(false);
+          }
         }
       }
-    }
 
-    fetchFavorites();
+      fetchFavorites();
 
-    return function () {
-      isActive = false;
-    };
-  }, [user]);
+      return function () {
+        isActive = false;
+      };
+    },
+    [user],
+  );
 
   async function toggleFavorite(teacherId: string) {
     if (!user) {

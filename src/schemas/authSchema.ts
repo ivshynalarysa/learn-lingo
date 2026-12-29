@@ -1,4 +1,3 @@
-
 import * as yup from "yup";
 
 export const loginSchema = yup.object({
@@ -7,16 +6,11 @@ export const loginSchema = yup.object({
     .email("Enter a valid email")
     .required("Email is required"),
 
-  password: yup
-    .string()
-    .required("Password is required"),
+  password: yup.string().required("Password is required"),
 });
 
 export const registrationSchema = yup.object({
-  name: yup
-    .string()
-    .trim()
-    .required("Name is required"),
+  name: yup.string().trim().required("Name is required"),
 
   email: yup
     .string()
@@ -31,6 +25,4 @@ export const registrationSchema = yup.object({
 
 export type LoginFormValues = yup.InferType<typeof loginSchema>;
 
-export type RegistrationFormValues = yup.InferType<
-  typeof registrationSchema
->;
+export type RegistrationFormValues = yup.InferType<typeof registrationSchema>;

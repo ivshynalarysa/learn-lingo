@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 
 import { useAuth } from "../../hooks/useAuth";
@@ -38,7 +37,6 @@ function FavoritesPage() {
   if (!user) {
     return (
       <main className={styles.container}>
-        
         <p>Please log in to see your favorite teachers.</p>
       </main>
     );
@@ -58,29 +56,27 @@ function FavoritesPage() {
 
   return (
     <main className={styles.container}>
-      
-
       {favoriteTeachers.length === 0 ? (
         <p className={styles.emptyMessage}>
           You haven't added any teachers to your favorites yet.
         </p>
       ) : (
         <ul className={styles.list}>
-         {favoriteTeachers.map(function (teacher) {
-  return (
-    <TeacherCard
-      key={teacher.id}
-      teacher={teacher}
-      onFavoriteChange={function (teacherId) {
-        setTeachers(function (prevTeachers) {
-          return prevTeachers.filter(function (item) {
-            return item.id !== teacherId;
-          });
-        });
-      }}
-    />
-  );
-})}
+          {favoriteTeachers.map(function (teacher) {
+            return (
+              <TeacherCard
+                key={teacher.id}
+                teacher={teacher}
+                onFavoriteChange={function (teacherId) {
+                  setTeachers(function (prevTeachers) {
+                    return prevTeachers.filter(function (item) {
+                      return item.id !== teacherId;
+                    });
+                  });
+                }}
+              />
+            );
+          })}
         </ul>
       )}
     </main>

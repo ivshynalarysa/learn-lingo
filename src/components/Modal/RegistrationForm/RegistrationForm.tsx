@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -18,10 +17,7 @@ interface RegistrationFormProps {
   onSwitchToLogin: () => void;
 }
 
-function RegistrationForm({
-  onClose,
-  onSwitchToLogin,
-}: RegistrationFormProps) {
+function RegistrationForm({ onClose, onSwitchToLogin }: RegistrationFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -73,9 +69,8 @@ function RegistrationForm({
       </h2>
 
       <p className={styles.description}>
-        Thank you for your interest in our platform! In order to
-        register, we need some information. Please provide us with
-        the following information.
+        Thank you for your interest in our platform! In order to register, we
+        need some information. Please provide us with the following information.
       </p>
 
       <form
@@ -84,30 +79,18 @@ function RegistrationForm({
         noValidate
       >
         <label className={styles.field}>
-          <input
-            type="text"
-            placeholder="Name"
-            {...register("name")}
-          />
+          <input type="text" placeholder="Name" {...register("name")} />
 
           {errors.name && (
-            <span className={styles.error}>
-              {errors.name.message}
-            </span>
+            <span className={styles.error}>{errors.name.message}</span>
           )}
         </label>
 
         <label className={styles.field}>
-          <input
-            type="email"
-            placeholder="Email"
-            {...register("email")}
-          />
+          <input type="email" placeholder="Email" {...register("email")} />
 
           {errors.email && (
-            <span className={styles.error}>
-              {errors.email.message}
-            </span>
+            <span className={styles.error}>{errors.email.message}</span>
           )}
         </label>
 
@@ -122,21 +105,13 @@ function RegistrationForm({
             className={styles.passwordToggle}
             type="button"
             onClick={togglePasswordVisibility}
-            aria-label={
-              showPassword ? "Hide password" : "Show password"
-            }
+            aria-label={showPassword ? "Hide password" : "Show password"}
           >
-            {showPassword ? (
-              <Eye size={18} />
-            ) : (
-              <EyeOff size={18} />
-            )}
+            {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
           </button>
 
           {errors.password && (
-            <span className={styles.error}>
-              {errors.password.message}
-            </span>
+            <span className={styles.error}>{errors.password.message}</span>
           )}
         </label>
 

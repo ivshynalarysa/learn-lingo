@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
@@ -98,27 +97,27 @@ function Filters({
 
         {openDropdown === "language" && (
           <ul className={styles.optionsList}>
-  {languages.map(function (language, index) {
-    return (
-      <li className={styles.optionsItem} key={language}>
-        <button
-          type="button"
-          className={
-            selectedLanguage === language ||
-            (!selectedLanguage && index === 0)
-              ? styles.selectedOption
-              : ""
-          }
-          onClick={function () {
-            handleLanguageSelect(language);
-          }}
-        >
-          {language}
-        </button>
-      </li>
-    );
-  })}
-</ul>
+            {languages.map(function (language, index) {
+              return (
+                <li className={styles.optionsItem} key={language}>
+                  <button
+                    type="button"
+                    className={
+                      selectedLanguage === language ||
+                      (!selectedLanguage && index === 0)
+                        ? styles.selectedOption
+                        : ""
+                    }
+                    onClick={function () {
+                      handleLanguageSelect(language);
+                    }}
+                  >
+                    {language}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 
@@ -139,28 +138,27 @@ function Filters({
         </button>
 
         {openDropdown === "level" && (
-         <ul className={styles.optionsList}>
-  {levels.map(function (level, index) {
-    return (
-      <li className={styles.optionsItem} key={level}>
-        <button
-          type="button"
-          className={
-            selectedLevel === level ||
-            (!selectedLevel && index === 0)
-              ? styles.selectedOption
-              : ""
-          }
-          onClick={function () {
-            handleLevelSelect(level);
-          }}
-        >
-          {level}
-        </button>
-      </li>
-    );
-  })}
-</ul>
+          <ul className={styles.optionsList}>
+            {levels.map(function (level, index) {
+              return (
+                <li className={styles.optionsItem} key={level}>
+                  <button
+                    type="button"
+                    className={
+                      selectedLevel === level || (!selectedLevel && index === 0)
+                        ? styles.selectedOption
+                        : ""
+                    }
+                    onClick={function () {
+                      handleLevelSelect(level);
+                    }}
+                  >
+                    {level}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
 
@@ -181,28 +179,27 @@ function Filters({
         </button>
 
         {openDropdown === "price" && (
-       <ul className={styles.optionsList}>
-  {prices.map(function (price, index) {
-    return (
-      <li className={styles.optionsItem} key={price}>
-        <button
-          type="button"
-          className={
-            maxPrice === price ||
-            (maxPrice === null && index === 0)
-              ? styles.selectedOption
-              : ""
-          }
-          onClick={function () {
-            handlePriceSelect(price);
-          }}
-        >
-          {price} $
-        </button>
-      </li>
-    );
-  })}
-</ul>
+          <ul className={styles.optionsList}>
+            {prices.map(function (price, index) {
+              return (
+                <li className={styles.optionsItem} key={price}>
+                  <button
+                    type="button"
+                    className={
+                      maxPrice === price || (maxPrice === null && index === 0)
+                        ? styles.selectedOption
+                        : ""
+                    }
+                    onClick={function () {
+                      handlePriceSelect(price);
+                    }}
+                  >
+                    {price} $
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
         )}
       </div>
     </section>

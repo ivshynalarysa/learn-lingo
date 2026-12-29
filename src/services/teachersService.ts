@@ -1,4 +1,3 @@
-
 import {
   get,
   ref,
@@ -18,7 +17,7 @@ interface TeachersResponse {
 
 export async function getTeachers(
   pageSize: number = 4,
-  lastKey: string | null = null
+  lastKey: string | null = null,
 ): Promise<TeachersResponse> {
   const teachersRef = ref(database, "teachers");
 
@@ -29,14 +28,10 @@ export async function getTeachers(
       teachersRef,
       orderByKey(),
       startAfter(lastKey),
-      limitToFirst(pageSize)
+      limitToFirst(pageSize),
     );
   } else {
-    teachersQuery = query(
-      teachersRef,
-      orderByKey(),
-      limitToFirst(pageSize)
-    );
+    teachersQuery = query(teachersRef, orderByKey(), limitToFirst(pageSize));
   }
 
   const snapshot = await get(teachersQuery);

@@ -1,5 +1,3 @@
-
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -64,9 +62,8 @@ function BookingForm({ teacher, onClose }: BookingFormProps) {
       </h2>
 
       <p className={styles.description}>
-        Our experienced tutor will assess your current language level,
-        discuss your learning goals, and tailor the lesson to your
-        specific needs.
+        Our experienced tutor will assess your current language level, discuss
+        your learning goals, and tailor the lesson to your specific needs.
       </p>
 
       <div className={styles.teacher}>

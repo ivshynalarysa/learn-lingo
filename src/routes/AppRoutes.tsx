@@ -1,4 +1,3 @@
-
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import HomePage from "../pages/HomePage/HomePage";

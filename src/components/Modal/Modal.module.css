@@ -1,60 +1,57 @@
 .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    
-    width: 100%;
-    height: 100%;
-  
-    overflow: hidden;
-    
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
 
-    padding: 20px;
-    background-color: rgba(18, 20, 23, 0.6);
+  width: 100%;
+  height: 100%;
+
+  overflow-y: auto;
+
+  padding: 20px;
+  background-color: rgba(18, 20, 23, 0.6);
 }
 
 .modal {
-    position: relative;
-    width: 100%;
-    max-width: 599px;
-    height: auto;
-    padding: 64px;
-    background-color: #ffffff;
-    border-radius: 30px;
-    margin: 0 auto;
-    overflow-y: auto;
-    overflow-x: hidden;
+  position: relative;
+  width: 100%;
+  max-width: 599px;
+  max-height: calc(100vh - 40px);
+  padding: 64px;
+  background-color: #ffffff;
+  border-radius: 30px;
+  margin: 0 auto;
+  overflow-y: auto;
+  
 
-    overscroll-behavior-y: contain;
-    
+  overscroll-behavior-y: contain;
 }
 
 .closeButton {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 10;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    width: 32px;
-    height: 32px;
-    padding: 0;        
+  width: 32px;
+  height: 32px;
+  padding: 0;
 
-    color: #121417;
-    background: none;
-    border: none;
-    border-radius: 50%;
-    transition: background-color 250ms ease;
+  color: #121417;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  transition: background-color 250ms ease;
 }
 
 .closeButton:hover {
-    background-color: #f4f4f4;
+  background-color: #f4f4f4;
 }
-

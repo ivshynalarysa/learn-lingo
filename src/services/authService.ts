@@ -1,4 +1,3 @@
-
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -14,12 +13,12 @@ import { auth } from "./firebase";
 export async function registerUser(
   name: string,
   email: string,
-  password: string
+  password: string,
 ) {
   const userCredential = await createUserWithEmailAndPassword(
     auth,
     email,
-    password
+    password,
   );
 
   await updateProfile(userCredential.user, {
@@ -30,14 +29,11 @@ export async function registerUser(
 }
 
 // Вхід користувача
-export async function loginUser(
-  email: string,
-  password: string
-) {
+export async function loginUser(email: string, password: string) {
   const userCredential = await signInWithEmailAndPassword(
     auth,
     email,
-    password
+    password,
   );
 
   return userCredential.user;
@@ -49,8 +45,6 @@ export async function logoutUser() {
 }
 
 // Перевірка стану авторизації
-export function observeAuthState(
-  callback: (user: User | null) => void
-) {
+export function observeAuthState(callback: (user: User | null) => void) {
   return onAuthStateChanged(auth, callback);
 }

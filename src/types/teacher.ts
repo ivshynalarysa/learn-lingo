@@ -1,4 +1,3 @@
-
 export interface TeacherReview {
   reviewer_name: string;
   reviewer_rating: number;

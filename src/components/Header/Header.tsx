@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { onValue, ref } from "firebase/database";
 import { database } from "../../services/firebase";
@@ -11,7 +10,6 @@ import Modal, { type ModalType } from "../Modal/Modal";
 import RegistrationForm from "../Modal/RegistrationForm/RegistrationForm";
 import LoginForm from "../Modal/LoginForm/LoginForm";
 
-
 import { useAuth } from "../../hooks/useAuth";
 import { logoutUser } from "../../services/authService";
 
@@ -21,39 +19,36 @@ import styles from "./Header.module.css";
 
 function Header() {
   const [modalType, setModalType] = useState<ModalType | null>(null);
-    const { user, isLoggedIn } = useAuth();
-    const [hasFavorites, setHasFavorites] = useState(false);
+  const { user, isLoggedIn } = useAuth();
+  const [hasFavorites, setHasFavorites] = useState(false);
 
+  useEffect(
+    function () {
+      if (!user) {
+        return;
+      }
 
-useEffect(function () {
-  if (!user) {
-    return;
-  }
+      const favoritesRef = ref(database, `users/${user.uid}/favorites`);
 
-  const favoritesRef = ref(
-    database,
-    `users/${user.uid}/favorites`
+      const unsubscribe = onValue(favoritesRef, function (snapshot) {
+        setHasFavorites(snapshot.exists());
+      });
+
+      return unsubscribe;
+    },
+    [user],
   );
 
-  const unsubscribe = onValue(favoritesRef, function (snapshot) {
-    setHasFavorites(snapshot.exists());
-  });
+  async function handleLogout() {
+    try {
+      await logoutUser();
+      toast.success("You have logged out successfully.");
+    } catch (error) {
+      console.error("Logout error:", error);
+      toast.error("Failed to log out. Please try again.");
+    }
+  }
 
-  return unsubscribe;
-}, [user]);
-
-
-
-    async function handleLogout() {
-        try {
-            await logoutUser();
-            toast.success("You have logged out successfully.");
-        } catch (error) {
-            console.error("Logout error:", error);
-            toast.error("Failed to log out. Please try again.");
-        }
-     }
-    
   function closeModal() {
     setModalType(null);
   }
@@ -71,9 +66,9 @@ useEffect(function () {
       <header className={styles.header}>
         <div className={styles.container}>
           <NavLink className={styles.logo} to="/">
-                      <span className={styles.logoIcon}>
-                          <img src={logo} alt="LearnLingo Logo" />
-                          </span>
+            <span className={styles.logoIcon}>
+              <img src={logo} alt="LearnLingo Logo" />
+            </span>
             <span>LearnLingo</span>
           </NavLink>
 
@@ -88,59 +83,50 @@ useEffect(function () {
           </nav>
 
           <div className={styles.authButtons}>
-  {isLoggedIn ? (
-    <>
-      <NavLink
-          to="/favorites"
-          className={styles.favoritesButton}
-      >
-        <Heart
-            size={18}
-            color={hasFavorites ? "#f4c550" : "#121417"}
-            fill={hasFavorites ? "#f4c550" : "none"}
-        />
-        
-        </NavLink>
+            {isLoggedIn ? (
+              <>
+                <NavLink to="/favorites" className={styles.favoritesButton}>
+                  <Heart
+                    size={18}
+                    color={hasFavorites ? "#f4c550" : "#121417"}
+                    fill={hasFavorites ? "#f4c550" : "none"}
+                  />
+                </NavLink>
 
+                <span className={styles.userName}>
+                  {user?.displayName || user?.email}
+                </span>
 
-      <span className={styles.userName}>
-        {user?.displayName || user?.email}
-      </span>
+                <button
+                  className={styles.loginButton}
+                  type="button"
+                  onClick={handleLogout}
+                >
+                  <LogOut size={16} color="#f4c550" />
+                  <span>Log Out</span>
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  className={styles.loginButton}
+                  type="button"
+                  onClick={openLogin}
+                >
+                  <LogIn size={16} color="#f4c550" />
+                  <span>Log In</span>
+                </button>
 
-      <button
-        className={styles.loginButton}
-        type="button"
-        onClick={handleLogout}
-      >
-        <LogOut size={16}
-         color="#f4c550"
-         />
-        <span>Log Out</span>
-      </button>
-    </>
-  ) : (
-    <>
-      <button
-        className={styles.loginButton}
-        type="button"
-        onClick={openLogin}
-      >
-        <LogIn size={16}
-         color="#f4c550"
-         />
-        <span>Log In</span>
-      </button>
-
-      <button
-        className={styles.registerButton}
-        type="button"
-        onClick={openRegistration}
-      >
-        Registration
-      </button>
-    </>
-  )}
-</div>
+                <button
+                  className={styles.registerButton}
+                  type="button"
+                  onClick={openRegistration}
+                >
+                  Registration
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </header>
 

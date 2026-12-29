@@ -1,108 +1,101 @@
 .header {
-    position: sticky;
-    top: 0;
-    z-index: 999;
-    width: 100%;
-    padding: 20px 128px;
-    
-    background-color: #ffffff;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  padding: 20px 128px;
+
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
 .container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1184px;
-    height: 48px;
-    
-   
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1184px;
+  height: 48px;
 }
 
 .logo {
-    display: flex;
-    gap: 8px;
-    font-size: 20px;
- line-height: 120%;
-    letter-spacing: -0.02em;
-    font-weight: 500;
+  display: flex;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
+  font-weight: 500;
 }
 
 .logoIcon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
 }
 
 .navigation {
-    display: flex;
-    align-items: center;
-    gap: 28px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
 .navLink {
-    text-decoration: none;
-    transition: color 250ms ease;
+  text-decoration: none;
+  transition: color 250ms ease;
 }
 
 .navLink:hover {
-    color: #f4c550;
+  color: #f4c550;
 }
 
 .authButtons {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
 .loginButton {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #121417;
-    font-size: 16px;
-    font-weight: 700;
-    background: transparent;
-    border: none;
-    transition: color 250ms ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #121417;
+  font-size: 16px;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  transition: color 250ms ease;
 }
 
 .loginButton:hover {
-    color: #f4c550;
+  color: #f4c550;
 }
 
 .registerButton {
-    min-height: 48px;
-    width: 166px;
-    padding: 14px 38px;
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 700;
-    background-color: #121417;
-    border: none;
-    border-radius: 12px;
-    transition: background-color 250ms ease;
+  min-height: 48px;
+  width: 166px;
+  padding: 14px 38px;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  background-color: #121417;
+  border: none;
+  border-radius: 12px;
+  transition: background-color 250ms ease;
 }
 
 .registerButton:hover {
-    background-color: #333333;
+  background-color: #333333;
 }
 
 .userName {
-    color: #121417;
-    font-size: 16px;
-    font-weight: 700;
+  color: #121417;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .favoritesButton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-
-
-
-

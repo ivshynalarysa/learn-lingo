@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { BookOpen, Heart, Star } from "lucide-react";
 
@@ -17,42 +16,39 @@ interface TeacherCardProps {
   onFavoriteChange?: (teacherId: string) => void;
 }
 
-function TeacherCard({
-  teacher,
-  onFavoriteChange,
-}: TeacherCardProps) {
+function TeacherCard({ teacher, onFavoriteChange }: TeacherCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const { isFavorite, toggleFavorite } = useFavorites();
   const { isLoggedIn } = useAuth();
- 
-function toggleExpanded() {
+
+  function toggleExpanded() {
     setIsExpanded(function (prevState) {
       return !prevState;
     });
   }
 
-async function handleFavoriteClick() {
-  if (!isLoggedIn) {
-    toast.error("Please log in to add teachers to your favorites.");
-    return;
-  }
-
-  const wasFavorite = isFavorite(teacher.id);
-  const success = await toggleFavorite(teacher.id);
-
-  if (success) {
-    if (wasFavorite) {
-      toast.success("Teacher removed from favorites.");
-      onFavoriteChange?.(teacher.id);
-    } else {
-      toast.success("Teacher added to favorites.");
-      onFavoriteChange?.(teacher.id);
+  async function handleFavoriteClick() {
+    if (!isLoggedIn) {
+      toast.error("Please log in to add teachers to your favorites.");
+      return;
     }
-  } else {
-    toast.error("Something went wrong. Please try again.");
+
+    const wasFavorite = isFavorite(teacher.id);
+    const success = await toggleFavorite(teacher.id);
+
+    if (success) {
+      if (wasFavorite) {
+        toast.success("Teacher removed from favorites.");
+        onFavoriteChange?.(teacher.id);
+      } else {
+        toast.success("Teacher added to favorites.");
+        onFavoriteChange?.(teacher.id);
+      }
+    } else {
+      toast.error("Something went wrong. Please try again.");
+    }
   }
-}
 
   return (
     <li className={styles.card}>
@@ -111,8 +107,8 @@ async function handleFavoriteClick() {
             <Heart
               size={24}
               color={isFavorite(teacher.id) ? "#f4c550" : "#121417"}
-              fill={isFavorite(teacher.id)
-                ? "#f4c550" : "none"} />
+              fill={isFavorite(teacher.id) ? "#f4c550" : "none"}
+            />
           </button>
         </div>
 
@@ -135,9 +131,7 @@ async function handleFavoriteClick() {
 
         {isExpanded && (
           <div className={styles.expandedContent}>
-            <p className={styles.experience}>
-              {teacher.experience}
-            </p>
+            <p className={styles.experience}>{teacher.experience}</p>
 
             <div className={styles.reviews}>
               {teacher.reviews.map(function (review, index) {
@@ -202,25 +196,22 @@ async function handleFavoriteClick() {
       </div>
 
       {isBookingOpen && (
- <Modal
-    type="booking"
-    onClose={function () {
-      setIsBookingOpen(false);
-    }}
-  >
-    <BookingForm
-      teacher={teacher}
-      onClose={function () {
-        setIsBookingOpen(false);
-      }}
-    />
-  </Modal>
-)}
+        <Modal
+          type="booking"
+          onClose={function () {
+            setIsBookingOpen(false);
+          }}
+        >
+          <BookingForm
+            teacher={teacher}
+            onClose={function () {
+              setIsBookingOpen(false);
+            }}
+          />
+        </Modal>
+      )}
     </li>
   );
 }
 
-
-
 export default TeacherCard;
-

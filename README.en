@@ -1,21 +1,21 @@
-# Learn Lingo
+ Learn Lingo
 
-**Learn Lingo** is a web application that helps users find professional language tutors and choose the right teacher according to their language preferences, learning level, and budget.
+Learn Lingo is a web application that helps users find professional language tutors and choose the right teacher according to their language preferences, learning level, and budget.
 
 The application provides an intuitive interface for browsing teachers, filtering search results, saving favorite tutors, and booking trial lessons.
 
-## Demo
+ Demo
 
-- **Live Demo:** (https://learn-lingo-five-sand.vercel.app/)
-- **Figma Design:** [Learn Lingo – Figma]https://www.figma.com/design/VNdzEAHXqKZRtd5FhACHw1/Learn-Lingo
+- Live Demo: (https://learn-lingo-five-sand.vercel.app/)
+- Figma Design: [Learn Lingo – Figma]https://www.figma.com/design/VNdzEAHXqKZRtd5FhACHw1/Learn-Lingo
 
-### Home Page
+ Home Page
 
 - Introduction to the Learn Lingo platform.
 - Overview of the platform's benefits and statistics.
 - Call-to-action button that navigates to the Teachers page.
 
-### Teachers Page
+ Teachers Page
 
 - Display of available language tutors.
 - Teacher information, including name, languages, experience, rating, reviews, and hourly price.
@@ -27,7 +27,7 @@ The application provides an intuitive interface for browsing teachers, filtering
 - Load More functionality to display additional teachers.
 - Expandable teacher cards with additional information and reviews.
 
-### Authentication
+ Authentication
 
 - User registration with email, name, and password.
 - User login and logout.
@@ -35,7 +35,7 @@ The application provides an intuitive interface for browsing teachers, filtering
 - Automatic authentication state tracking.
 - User information displayed in the Header.
 
-### Favorites
+ Favorites
 
 - Authenticated users can add and remove teachers from their favorites.
 - Favorite teachers are stored in Firebase Realtime Database.
@@ -43,34 +43,34 @@ The application provides an intuitive interface for browsing teachers, filtering
 - The Favorites page is accessible only to authenticated users.
 - Guest users are prompted to log in when attempting to add a teacher to favorites.
 
-### Trial Lesson Booking
+ Trial Lesson Booking
 
 - Booking modal with a form for requesting a trial lesson.
 - Form validation using React Hook Form and Yup.
 
 _Note: The booking form currently provides a frontend interface. Booking submissions are not stored in a backend database._
 
-## Technologies
+ Technologies
 
 The project was developed using:
 
-- **React** – building the user interface.
-- **TypeScript** – static typing.
-- **Vite** – development environment and build tool.
-- **React Router DOM** – client-side routing.
-- **Firebase Authentication** – user authentication.
-- **Firebase Realtime Database** – storing teachers and user favorites.
-- **TanStack React Query** – asynchronous data management.
-- **React Hook Form** – form handling.
-- **Yup** – form validation.
-- **React Hot Toast** – notifications.
-- **Lucide React** – icons.
-- **CSS Modules** – component-level styling.
-- **Google Fonts (Roboto)** – typography.
+- React – building the user interface.
+- TypeScript – static typing.
+- Vite – development environment and build tool.
+- React Router DOM – client-side routing.
+- Firebase Authentication – user authentication.
+- Firebase Realtime Database – storing teachers and user favorites.
+- TanStack React Query – asynchronous data management.
+- React Hook Form – form handling.
+- Yup – form validation.
+- React Hot Toast – notifications.
+- Lucide React – icons.
+- CSS Modules – component-level styling.
+- Google Fonts (Roboto) – typography.
 
-## Getting Started
+ Getting Started
 
-### Prerequisites
+ Prerequisites
 
 Make sure you have installed:
 
@@ -78,7 +78,7 @@ Make sure you have installed:
 - npm
 - Git
 
-### Installation
+ Installation
 
 1. Clone the repository:
 
@@ -152,6 +152,7 @@ learn-lingo/
 │   ├── context/
 │   │   ├── AuthContext.ts
 │   │   └── AuthContext.tsx
+|   |__ data
 │   ├── hooks/
 │   │   ├── useAuth.ts
 │   │   └── useFavorites.ts
@@ -162,7 +163,8 @@ learn-lingo/
 │   ├── routes/
 │   │   └── AppRoutes.tsx
 │   ├── schemas/
-│   │   └── authSchema.ts
+│   │   |── authSchema.ts
+|   |   |__ bookingSchema.ts
 │   ├── services/
 │   │   ├── firebase.ts
 │   │   ├── authService.ts
@@ -180,7 +182,7 @@ learn-lingo/
 └── README.md
 ```
 
-## Available Scripts
+ Available Scripts
 
 | Command           | Description                           |
 | ----------------- | ------------------------------------- |
@@ -189,7 +191,7 @@ learn-lingo/
 | `npm run preview` | Previews the production build         |
 | `npm run lint`    | Runs ESLint                           |
 
-## Deployment
+ Deployment
 
 The application can be deployed using platforms such as:
 
@@ -198,8 +200,8 @@ The application can be deployed using platforms such as:
 
 For deployment, configure all required Firebase environment variables in your hosting platform's project settings.
 
-## Author
+ Author
 
-**Learn Lingo** -Language Learning Platform
+Learn Lingo - Language Learning Platform
 
 Developed as a front-end educational project.

@@ -1,4 +1,3 @@
-
 import { useEffect } from "react";
 import { X } from "lucide-react";
 
@@ -13,35 +12,33 @@ interface ModalProps {
 }
 
 function Modal({ type, onClose, children }: ModalProps) {
-  useEffect(function () {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        onClose();
+  useEffect(
+    function () {
+      function handleKeyDown(event: KeyboardEvent) {
+        if (event.key === "Escape") {
+          onClose();
+        }
       }
-    }
 
-    document.addEventListener("keydown", handleKeyDown);
-    document.body.style.overflow = "hidden";
+      document.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
 
-    return function () {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+      return function () {
+        document.removeEventListener("keydown", handleKeyDown);
+        document.body.style.overflow = "";
+      };
+    },
+    [onClose],
+  );
 
-  function handleBackdropClick(
-    event: React.MouseEvent<HTMLDivElement>
-  ) {
+  function handleBackdropClick(event: React.MouseEvent<HTMLDivElement>) {
     if (event.target === event.currentTarget) {
       onClose();
     }
   }
 
   return (
-    <div
-      className={styles.overlay}
-      onMouseDown={handleBackdropClick}
-    >
+    <div className={styles.overlay} onMouseDown={handleBackdropClick}>
       <div
         className={styles.modal}
         role="dialog"

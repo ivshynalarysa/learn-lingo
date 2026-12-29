@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 
 import { getTeachers } from "../../services/teachersService";
@@ -19,7 +18,9 @@ function TeachersPage() {
   const [isLoading, setIsLoading] = useState(true);
 
   const firstNewCardRef = useRef<HTMLLIElement | null>(null);
-const [firstNewCardIndex, setFirstNewCardIndex] = useState<number | null>(null);
+  const [firstNewCardIndex, setFirstNewCardIndex] = useState<number | null>(
+    null,
+  );
   const [error, setError] = useState<string | null>(null);
 
   // Завантаження всіх викладачів
@@ -39,22 +40,25 @@ const [firstNewCardIndex, setFirstNewCardIndex] = useState<number | null>(null);
     loadTeachers();
   }, []);
 
-useEffect(function () {
-  if (firstNewCardIndex !== null) {
-    firstNewCardRef.current?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
-}, [visibleCount, firstNewCardIndex]);
+  useEffect(
+    function () {
+      if (firstNewCardIndex !== null) {
+        firstNewCardRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    },
+    [visibleCount, firstNewCardIndex],
+  );
 
   // Унікальні мови викладання
   const languages = Array.from(
     new Set(
       allTeachers.flatMap(function (teacher) {
         return teacher.languages;
-      })
-    )
+      }),
+    ),
   ).sort();
 
   // Унікальні рівні учнів
@@ -62,8 +66,8 @@ useEffect(function () {
     new Set(
       allTeachers.flatMap(function (teacher) {
         return teacher.levels;
-      })
-    )
+      }),
+    ),
   ).sort();
 
   // Унікальні ціни за годину
@@ -71,8 +75,8 @@ useEffect(function () {
     new Set(
       allTeachers.map(function (teacher) {
         return teacher.price_per_hour;
-      })
-    )
+      }),
+    ),
   ).sort(function (a, b) {
     return a - b;
   });
@@ -80,16 +84,13 @@ useEffect(function () {
   // Фільтрація викладачів
   const filteredTeachers = allTeachers.filter(function (teacher) {
     const matchesLanguage =
-      !selectedLanguage ||
-      teacher.languages.includes(selectedLanguage);
+      !selectedLanguage || teacher.languages.includes(selectedLanguage);
 
     const matchesLevel =
-      !selectedLevel ||
-      teacher.levels.includes(selectedLevel);
+      !selectedLevel || teacher.levels.includes(selectedLevel);
 
     const matchesPrice =
-      maxPrice === null ||
-      teacher.price_per_hour <= maxPrice;
+      maxPrice === null || teacher.price_per_hour <= maxPrice;
 
     return matchesLanguage && matchesLevel && matchesPrice;
   });
@@ -100,33 +101,30 @@ useEffect(function () {
   // Скидання пагінації після зміни фільтрів
   function handleLanguageChange(language: string) {
     setSelectedLanguage(language);
-     setFirstNewCardIndex(null);
+    setFirstNewCardIndex(null);
     setVisibleCount(4);
   }
 
   function handleLevelChange(level: string) {
     setSelectedLevel(level);
-     setFirstNewCardIndex(null);
+    setFirstNewCardIndex(null);
     setVisibleCount(4);
   }
 
   function handlePriceChange(price: number | null) {
     setMaxPrice(price);
-     setFirstNewCardIndex(null);
+    setFirstNewCardIndex(null);
     setVisibleCount(4);
   }
 
   // Завантаження наступних чотирьох карток
-function handleLoadMore() {
-  setFirstNewCardIndex(visibleCount);
-  setVisibleCount(function (prevCount) {
-    return prevCount + 4;
-  });
-}
+  function handleLoadMore() {
+    setFirstNewCardIndex(visibleCount);
+    setVisibleCount(function (prevCount) {
+      return prevCount + 4;
+    });
+  }
 
-
-
-  
   if (isLoading) {
     return <p>Loading teachers...</p>;
   }
@@ -134,8 +132,6 @@ function handleLoadMore() {
   return (
     <main>
       <section className={styles.teachersSection}>
-        
-
         <Filters
           languages={languages}
           levels={levels}
@@ -153,41 +149,36 @@ function handleLoadMore() {
         {!error && (
           <>
             {filteredTeachers.length === 0 ? (
-              <p className={styles.messageNotFound}
-              >No teachers found. Try changing the filters.</p>
+              <p className={styles.messageNotFound}>
+                No teachers found. Try changing the filters.
+              </p>
             ) : (
-<ul className={styles.teachersList}>
-  {visibleTeachers.map(function (teacher, index) {
-    return (
-      <li
-        key={teacher.id}
-        ref={
-          index === firstNewCardIndex
-            ? firstNewCardRef
-            : null
-        }
-        className={styles.teacherCardWrapper}
-        style={{ scrollMarginTop: "100px" }}
-      >
-        <TeacherCard teacher={teacher} />
-      </li>
-    );
-  })}
-</ul>
+              <ul className={styles.teachersList}>
+                {visibleTeachers.map(function (teacher, index) {
+                  return (
+                    <li
+                      key={teacher.id}
+                      ref={index === firstNewCardIndex ? firstNewCardRef : null}
+                      className={styles.teacherCardWrapper}
+                      style={{ scrollMarginTop: "100px" }}
+                    >
+                      <TeacherCard teacher={teacher} />
+                    </li>
+                  );
+                })}
+              </ul>
             )}
 
             {visibleCount < filteredTeachers.length && (
               <div className={styles.buttonMoreWrap}>
- <button
-                className={styles.buttonMore}
-                type="button"
-                onClick={handleLoadMore}
-              >
-                Load more
-              </button>
+                <button
+                  className={styles.buttonMore}
+                  type="button"
+                  onClick={handleLoadMore}
+                >
+                  Load more
+                </button>
               </div>
-             
-              
             )}
           </>
         )}

@@ -2,15 +2,12 @@ import Header from "./components/Header/Header";
 import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-
   return (
-    
- <>
+    <>
       <Header />
-      <AppRoutes />          
+      <AppRoutes />
     </>
-  ); 
-    
+  );
 }
 
 export default App;
