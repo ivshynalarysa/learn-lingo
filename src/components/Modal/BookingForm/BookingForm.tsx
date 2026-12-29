@@ -27,16 +27,18 @@ const reasons = [
 function BookingForm({ teacher, onClose }: BookingFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<BookingFormValues>({
-    resolver: yupResolver(bookingSchema),
-    defaultValues: {
-      reason: "career",
-    },
-  });
+const {
+  register,
+  handleSubmit,
+  formState: { errors },
+} = useForm<BookingFormValues>({
+  resolver: yupResolver(bookingSchema),
+  mode: "onBlur",
+  reValidateMode: "onChange",
+  defaultValues: {
+    reason: "career",
+  },
+});
 
   async function onSubmit(data: BookingFormValues) {
     try {
@@ -109,32 +111,51 @@ function BookingForm({ teacher, onClose }: BookingFormProps) {
           )}
         </fieldset>
 
-        <div className={styles.fields}>
-          <label className={styles.inputLabel}>
-            <input type="text" placeholder="Full Name" {...register("name")} />
-            {errors.name && (
-              <span className={styles.error}>{errors.name.message}</span>
-            )}
-          </label>
+        
+<div className={styles.fields}>
+  <label className={styles.inputLabel}>
+    <input
+      type="text"
+      placeholder="Full Name"
+      autoComplete="name"
+      aria-invalid={!!errors.name}
+      className={errors.name ? styles.invalid : ""}
+      {...register("name")}
+    />
+    {errors.name && (
+      <span className={styles.error}>{errors.name.message}</span>
+    )}
+  </label>
 
-          <label className={styles.inputLabel}>
-            <input type="email" placeholder="Email" {...register("email")} />
-            {errors.email && (
-              <span className={styles.error}>{errors.email.message}</span>
-            )}
-          </label>
+  <label className={styles.inputLabel}>
+    <input
+      type="email"
+      placeholder="Email"
+      autoComplete="email"
+      aria-invalid={!!errors.email}
+      className={errors.email ? styles.invalid : ""}
+      {...register("email")}
+    />
+    {errors.email && (
+      <span className={styles.error}>{errors.email.message}</span>
+    )}
+  </label>
 
-          <label className={styles.inputLabel}>
-            <input
-              type="tel"
-              placeholder="Phone number"
-              {...register("phone")}
-            />
-            {errors.phone && (
-              <span className={styles.error}>{errors.phone.message}</span>
-            )}
-          </label>
-        </div>
+  <label className={styles.inputLabel}>
+    <input
+      type="tel"
+      placeholder="Phone number"
+      autoComplete="tel"
+      aria-invalid={!!errors.phone}
+      className={errors.phone ? styles.invalid : ""}
+      {...register("phone")}
+    />
+    {errors.phone && (
+      <span className={styles.error}>{errors.phone.message}</span>
+    )}
+  </label>
+</div>
+
 
         <button
           className={styles.submitButton}
