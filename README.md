@@ -1,75 +1,140 @@
-# React + TypeScript + Vite
+# Learn Lingo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Опис проєкту
 
-Currently, two official plugins are available:
+**Learn Lingo** — це вебзастосунок для компанії, яка пропонує послуги онлайн-викладачів іноземних мов.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Мета проєкту — допомогти користувачам знайти викладача відповідно до своїх потреб, рівня знань, бажаної мови навчання та бюджету, а також забронювати пробний урок.
 
-## React Compiler
+Застосунок має зручний інтерфейс, адаптивний дизайн та можливість зберігати улюблених викладачів.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Основні технології
 
-## Expanding the ESLint configuration
+- **React** — створення користувацького інтерфейсу.
+- **TypeScript** — типізація та підвищення надійності коду.
+- **Vite** — інструмент збірки та запуску проєкту.
+- **React Router DOM** — маршрутизація між сторінками.
+- **Firebase Authentication** — реєстрація, авторизація та керування користувачами.
+- **Firebase Realtime Database** — зберігання інформації про викладачів та обраних викладачів користувачів.
+- **React Hook Form** — керування формами.
+- **Yup** — валідація форм.
+- **React Hot Toast** — повідомлення для користувачів.
+- **Lucide React** — іконки.
+- **CSS Modules** — стилізація компонентів.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Дизайн макета
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Дизайн застосунку розроблено відповідно до макета у Figma.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+[Переглянути макет Learn Lingo у Figma](https://www.figma.com/file/dewf5jVviSTuWMMyU3d8Mc/%D0%9F%D0%B5%D1%82-%D0%BF%D1%80%D0%BE%D1%94%D0%BA%D1%82-%D0%B4%D0%BB%D1%8F-%D0%9A%D0%A6?type=design&node-id=0-1&mode=design&t=jCmjSs9PeOjObYSc-0)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Технічне завдання
 
+Згідно з технічним завданням застосунок складається з трьох основних сторінок:
+
+### 1. Home
+
+Головна сторінка містить:
+
+- Презентацію сервісу.
+- Інформацію про переваги навчання.
+- Кнопку переходу до каталогу викладачів.
+
+### 2. Teachers
+
+Сторінка каталогу викладачів містить:
+
+- Список викладачів із фотографіями та інформацією про них.
+- Фільтрацію за мовою викладання.
+- Фільтрацію за рівнем знань учня.
+- Фільтрацію за вартістю уроку.
+- Завантаження додаткових карток за допомогою кнопки Load more.
+- Можливість переглядати детальну інформацію та відгуки про викладача.
+- Можливість додавати викладачів до обраного.
+- Можливість забронювати пробний урок через модальне вікно.
+
+### 3. Favorites
+
+Приватна сторінка, доступна лише авторизованим користувачам.
+
+Функціональність:
+
+- Перегляд збережених викладачів.
+- Видалення викладачів зі списку обраного.
+- Збереження обраних викладачів у Firebase Realtime Database.
+
+## Авторизація
+
+У застосунку реалізовано:
+
+- Реєстрацію користувачів.
+- Вхід до облікового запису.
+- Вихід з облікового запису.
+- Збереження стану авторизації.
+- Захист приватної сторінки Favorites.
+- Відображення відповідних елементів інтерфейсу залежно від статусу авторизації.
+
+Для реєстрації та входу використовуються модальні вікна з валідацією форм.
+
+## Запуск проєкту локально
+
+1. Клонувати репозиторій:
+
+```bash
+git clone <repository-url>
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+2. Перейти до папки проєкту:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd learn-lingo
 ```
+
+3. Встановити залежності:
+
+```bash
+npm install
+```
+
+4. Створити файл `.env` у кореневій папці та додати налаштування Firebase:
+
+```env
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_DATABASE_URL=your_database_url
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+```
+
+5. Запустити проєкт:
+
+```bash
+npm run dev
+```
+
+## Структура проєкту
+
+```text
+src/
+├── components/
+├── context/
+├── data/
+├── hooks/
+├── pages/
+│   ├── HomePage/
+│   ├── TeachersPage/
+│   └── FavoritesPage/
+├── routes/
+├── schemas/
+├── services/
+├── types/
+├── App.tsx
+├── main.tsx
+└── index.css
+```
+
+## Призначення проєкту
+
+Learn Lingo — навчальний індивідуальний pet-проєкт, створений для практичного застосування знань React, TypeScript, Firebase та сучасних інструментів Front-End розробки.
